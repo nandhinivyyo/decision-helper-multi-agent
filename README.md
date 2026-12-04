@@ -6,36 +6,57 @@ A Python CLI application that uses a **multi-agent debate pipeline** powered by 
 
 ## Overview
 
-When facing a choice between two options, it is easy to overlook trade-offs or lean toward confirmation bias. **Decision Helper AI** takes a user's decision prompt and runs a structured, five-stage discussion across specialized AI agents:
+When facing a choice between two options, it is easy to overlook trade-offs or lean toward confirmation bias. **Decision Helper AI** takes a user's decision prompt and runs a structured, five-stage multi-agent debate to weigh both sides objectively before delivering a final recommendation.
 
-1. **Pros Agent** — Builds the case for **Option A**.
-2. **Cons Agent** — Builds the case for **Option B**.
-3. **Pros Rebuttal Agent** — Defends **Option A** against Option B's arguments.
-4. **Cons Rebuttal Agent** — Defends **Option B** against Option A's arguments.
-5. **Judge Agent** — Evaluates the full debate without assuming unstated user context and produces a concise final verdict with a recommendation, reasoning, trade-off, confidence score, and key uncertainty.
+---
+
+## Agents
+
+**1. Pros Agent**
+- Analyzes the user's decision prompt.
+- Generates focused arguments supporting **Option A**.
+- Sets up the initial case for the first choice.
+
+**2. Cons Agent**
+- Reviews the decision prompt alongside the Pros Agent's arguments.
+- Builds the opposing case supporting **Option B**.
+- Surfaces key drawbacks and alternative benefits.
+
+**3. Pros Rebuttal Agent**
+- Evaluates both the Pros and Cons arguments.
+- Defends **Option A** with direct counterarguments against Option B.
+
+**4. Cons Rebuttal Agent**
+- Reviews the Cons arguments and the Pros Rebuttal.
+- Defends **Option B** with counterarguments addressing Option A's defense.
+
+**5. Judge Agent**
+- Acts as an impartial judge comparing the full debate and rebuttals.
+- Bases the evaluation strictly on the user's stated context without assuming unprovided details.
+- Delivers a structured verdict with a recommendation, key reasons, trade-off, confidence score, and relevant uncertainty.
 
 ---
 
 ## Architecture & Workflow
 
-```mermaid
-flowchart LR
-    U["User Decision Input (main.py)"] --> P["1. PROS AGENT<br/>3 arguments for Option A"]
-    P --> C["2. CONS AGENT<br/>3 arguments for Option B"]
-    C --> PR["3. PROS REBUTTAL<br/>2 counterarguments for Option A"]
-    PR --> CR["4. CONS REBUTTAL<br/>2 counterarguments for Option B"]
-    CR --> J["5. JUDGE AGENT<br/>Structured Final Verdict"]
+```text
+User Decision Input (main.py)
+        │
+        ▼
+1. Pros Agent          ──► Supports Option A
+        │
+        ▼
+2. Cons Agent          ──► Supports Option B
+        │
+        ▼
+3. Pros Rebuttal Agent ──► Defends Option A
+        │
+        ▼
+4. Cons Rebuttal Agent ──► Defends Option B
+        │
+        ▼
+5. Judge Agent         ──► Final Verdict
 ```
-
-### Agent Specifications
-
-| Stage | Function (`agents.py`) | Role | Output Constraints |
-| --- | --- | --- | --- |
-| 1 | `pros_agent` | Argues in favor of Option A | 3 short sentences, max 15 words each |
-| 2 | `cons_agent` | Argues in favor of Option B | 3 short sentences, max 15 words each |
-| 3 | `pros_rebuttal` | Counters Option B to defend Option A | 2 counterarguments, max 20 words each |
-| 4 | `cons_rebuttal` | Counters Option A to defend Option B | 2 counterarguments, max 20 words each |
-| 5 | `judge_agent` | Weighs both sides impartially | Max 100 words; `RECOMMENDATION`, `REASONS`, `TRADE-OFF`, `CONFIDENCE`, `UNCERTAINTY` |
 
 ---
 
