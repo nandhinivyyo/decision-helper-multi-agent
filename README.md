@@ -161,34 +161,87 @@ python main.py
 
 ---
 
-## Usage Example
+## Real-Time Usage Examples
 
-Run `python main.py` and enter a decision when prompted:
+The following examples demonstrate how Decision Helper AI analyzes real-world decisions using its LangGraph multi-agent debate workflow.
 
+### Example 1: Higher Studies vs Starting a Career
+
+**Input:**
 ```text
-======= DECISION HELPER AI =======
+Should I pursue higher studies or start working?
+```
 
-What decision are you struggling with?
-> Should I choose Option A (remote internship) or Option B (in-office internship)?
+**1. Pros Agent – Option A (Higher Studies)**
+- Deepens expertise and improves long-term career opportunities.
+- Higher qualifications can increase future earning potential.
+- Academic networks provide mentorship and professional connections.
 
-========== PROS AGENT ==========
-...
+**2. Cons Agent – Option B (Start Working)**
+- Earn income immediately and gain financial independence.
+- Build practical experience and become industry-ready.
+- Expand professional networks through real-world collaborations.
 
-========== CONS AGENT ==========
-...
+**3. Pros Rebuttal Agent**
+- Advanced degrees can provide access to specialized and senior career opportunities.
+- Academic research develops expertise valued in specialized industries.
 
-========== PROS REBUTTAL ==========
-...
+**4. Cons Rebuttal Agent**
+- Immediate earnings provide early financial stability.
+- Real-world experience develops practical skills faster than theoretical learning alone.
 
-========== CONS REBUTTAL ==========
-...
+**5. Judge Agent – Final Decision**
 
-========== JUDGE AGENT ==========
-RECOMMENDATION: ...
-REASONS: ...
-TRADE-OFF: ...
-CONFIDENCE: .../10
-UNCERTAINTY: ...
+**Recommendation:** Choose Option A – Pursue Higher Studies.
+
+**Reasons:**
+1. Deepens expertise and can unlock advanced career opportunities.
+2. Offers potential for higher long-term earning opportunities.
+
+**Trade-off:** You forgo immediate income and practical work experience while studying.
+
+**Confidence:** 7/10
+
+**Uncertainty:** Current financial resources and career-specific qualification requirements are unknown.
+
+---
+
+### Example 2: High-Paying Job vs Career Growth
+
+**Input:**
+```text
+Should I choose a high-paying job with fewer learning opportunities or a lower-paying job with better career growth?
+```
+
+**1. Pros Agent – Option A (High-Paying Job)**
+- Immediate financial stability allows saving and reducing financial stress.
+- Higher salary can fund future education and skill development.
+- Experience in a lucrative role can strengthen the resume.
+
+**2. Cons Agent – Option B (Better Career Growth)**
+- Long-term skill development can lead to higher future earnings.
+- Career growth improves professional development and job satisfaction.
+- Broader experience creates diverse career opportunities.
+
+**3. Pros Rebuttal Agent**
+- A higher salary provides financial stability and allows investment in future development.
+- Strong savings can create opportunities for independent learning and career advancement.
+
+**4. Cons Rebuttal Agent**
+- Long-term skill development can lead to better future earning potential.
+- Career advancement supports professional fulfillment and sustained growth.
+
+**5. Judge Agent – Final Decision**
+
+**Recommendation:** Choose Option B – The Lower-Paying Job with Better Career Growth.
+
+**Reason:** Building valuable skills and gaining professional experience can create better long-term career opportunities.
+
+**Trade-off:** You may sacrifice immediate financial benefits for future career development.
+
+---
+
+These examples demonstrate how multiple AI agents evaluate competing perspectives, challenge arguments through rebuttals, and produce a structured final recommendation using the Judge Agent.
 
 ========== DECISION COMPLETED ==========
 ```
